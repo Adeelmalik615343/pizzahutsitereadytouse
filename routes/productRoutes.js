@@ -1,20 +1,24 @@
 const express = require("express");
+const {
+  getProducts,
+  getAdminProducts,
+  getProduct,
+  getCategories,
+  createProduct,
+  updateProduct,
+  deleteProduct
+} = require("../controllers/productController");
+const { requireAdmin } = require("../middleware/auth");
+const upload = require("../middleware/upload");
+
 const router = express.Router();
-const { getProducts, getCategories, addProduct, updateProduct, deleteProduct, upload } = require("../controllers/productController");
 
-// Get all products
 router.get("/", getProducts);
-
-// Get categories
 router.get("/categories", getCategories);
-
-// Add product with Cloudinary image upload
-router.post("/", upload.single("image"), addProduct);
-
-// Update product
-router.put("/:id", upload.single("image"), updateProduct);
-
-// Delete product
-router.delete("/:id", deleteProduct);
+router.get("/admin", requireAdmin, getAdminProducts);
+router.post("/admin", requireAdmin, upload.single("image"), createProduct);
+router.put("/admin/:id", requireAdmin, upload.single("image"), updateProduct);
+router.delete("/admin/:id", requireAdmin, deleteProduct);
+router.get("/:idOrSlug", getProduct);
 
 module.exports = router;

@@ -1,102 +1,67 @@
 const express = require("express");
-const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+const User = require("../models/User");
+const { signUserToken, requireUser } = require("../middleware/auth");
+
 const router = express.Router();
 
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
-
-// Admin login
-router.post("/admin/login", (req, res) => {
-  const { email, password } = req.body;
-  if(email === ADMIN_EMAIL && password === ADMIN_PASSWORD){
-    res.json({ success: true, message: "Login successful" });
-  } else {
-    res.status(401).json({ success: false, message: "Invalid email or password" });
-  }
-});
-
-// User signup
-router.post('/signup', async (req, res) => {
+router.post("/signup", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, phone } = req.body;
 
-    // Check if user exists
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      return res.status(400).json({ success: false, message: 'User already exists' });
+    if (!name || !email || !password) {
+      return res.status(400).json({ success: false, message: "Name, email, and password are required" });
     }
 
-    // Create user
-    const user = new User({ name, email, password });
-    await user.save();
+    const exists = await User.findOne({ email });
+    if (exists) {
+      return res.status(409).json({ success: false, message: "User already exists" });
+    }
 
-    // Generate JWT
-    const token = jwt.sign({ userId: user._id }, JWT_SECRET, { expiresIn: '7d' });
+    const user = await User.create({ name, email, password, phone });
+    const token = signUserToken(user);
 
-    res.json({ success: true, message: 'User created successfully', token, user: { id: user._id, name: user.name, email: user.email } });
+    res.status(201).json({
+      success: true,
+      token,
+      user: { id: user._id, name: user.name, email: user.email, phone: user.phone }
+    });
   } catch (error) {
-    console.error('Signup error:', error);
-    res.status(500).json({ success: false, message: error.message || 'Server error' });
+    res.status(500).json({ success: false, message: error.message });
   }
 });
 
-// User login
-router.post('/login', async (req, res) => {
+router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
-
-    // Find user
     const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(401).json({ success: false, message: 'Invalid email or password' });
+
+    if (!user || !user.comparePassword(password)) {
+      return res.status(401).json({ success: false, message: "Invalid email or password" });
     }
 
-    // Check password
-    const isMatch = await user.comparePassword(password);
-    if (!isMatch) {
-      return res.status(401).json({ success: false, message: 'Invalid email or password' });
-    }
-
-    // Generate JWT
-    const token = jwt.sign({ userId: user._id }, JWT_SECRET, { expiresIn: '7d' });
-
-    res.json({ success: true, message: 'Login successful', token, user: { id: user._id, name: user.name, email: user.email } });
+    const token = signUserToken(user);
+    res.json({
+      success: true,
+      token,
+      user: { id: user._id, name: user.name, email: user.email, phone: user.phone }
+    });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(500).json({ success: false, message: error.message });
   }
 });
 
-// Middleware to verify JWT
-const verifyToken = (req, res, next) => {
-  const token = req.header('Authorization')?.replace('Bearer ', '');
-  if (!token) {
-    return res.status(401).json({ success: false, message: 'No token provided' });
-  }
-
+router.get("/profile", requireUser, async (req, res) => {
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    req.userId = decoded.userId;
-    next();
-  } catch (error) {
-    res.status(401).json({ success: false, message: 'Invalid token' });
-  }
-};
+    const user = await User.findById(req.user.userId).select("-password");
 
-// Get user profile
-router.get('/profile', verifyToken, async (req, res) => {
-  try {
-    const user = await User.findById(req.userId).select('-password');
     if (!user) {
-      return res.status(404).json({ success: false, message: 'User not found' });
+      return res.status(404).json({ success: false, message: "User not found" });
     }
+
     res.json({ success: true, user });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: 'Server error' });
+    res.status(500).json({ success: false, message: error.message });
   }
 });
 
-module.exports = { router, verifyToken };
+module.exports = router;

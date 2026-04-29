@@ -1,31 +1,21 @@
 const express = require("express");
+const {
+  getOrders,
+  createOrder,
+  trackOrder,
+  updateOrder,
+  deleteOrder,
+  updateLocation
+} = require("../controllers/orderController");
+const { requireAdmin } = require("../middleware/auth");
+
 const router = express.Router();
 
-const { 
-  getOrders, 
-  addOrder, 
-  trackOrder, 
-  updateOrder,   // 🔥 NEW
-  deleteOrder,   // 🔥 NEW
-  updateLocation   // 🔥 NEW
-} = require("../controllers/orderController");
-
-// Get all orders (admin)
-router.get("/", getOrders);
-
-// Add new order (checkout)
-router.post("/", addOrder);
-
-// Track order
+router.post("/", createOrder);
 router.get("/track/:trackingId", trackOrder);
-
-// Update order status
-router.put("/:id", updateOrder);
-
-// Delete order
-router.delete("/:id", deleteOrder);
-
-// 🔥 NEW: Update live location (for map tracking)
-router.post("/location/:trackingId", updateLocation);
+router.post("/location/:trackingId", requireAdmin, updateLocation);
+router.get("/admin", requireAdmin, getOrders);
+router.put("/admin/:id", requireAdmin, updateOrder);
+router.delete("/admin/:id", requireAdmin, deleteOrder);
 
 module.exports = router;

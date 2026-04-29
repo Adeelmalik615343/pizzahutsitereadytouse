@@ -1,11 +1,19 @@
-// middleware/upload.js
 const multer = require("multer");
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+const cloudinary = require("../config/cloudinary");
 
-// Memory storage (required for Cloudinary upload)
-const storage = multer.memoryStorage();
+const storage = new CloudinaryStorage({
+  cloudinary,
+  params: {
+    folder: "pizza-hut/products",
+    allowed_formats: ["jpg", "jpeg", "png", "webp"],
+    transformation: [{ width: 1100, height: 760, crop: "fill", quality: "auto" }]
+  }
+});
 
-// Create multer instance
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }
+});
 
-// Export the multer instance
 module.exports = upload;

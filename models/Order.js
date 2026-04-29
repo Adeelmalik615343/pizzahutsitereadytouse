@@ -1,50 +1,67 @@
 const mongoose = require("mongoose");
 
-const orderSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  email: { type: String, required: true },
-  address: { type: String, required: true },
-
-  products: [
-    {
-      name: String,
-      price: Number,
-      image: String,
-      quantity: Number
-    }
-  ],
-
-  paymentMethod: { 
-    type: String, 
-    enum: ["Cash on Delivery", "EasyPaisa", "Card"], 
-    required: true 
+const orderItemSchema = new mongoose.Schema(
+  {
+    product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
+    name: { type: String, required: true },
+    price: { type: Number, required: true },
+    quantity: { type: Number, required: true, min: 1 },
+    image: String,
+    size: String,
+    crust: String
   },
+  { _id: false }
+);
 
-  cardDetails: {
-    number: String,
-    expiry: String,
-    cvc: String
+const statusHistorySchema = new mongoose.Schema(
+  {
+    status: String,
+    note: String,
+    at: { type: Date, default: Date.now }
   },
+  { _id: false }
+);
 
-  // Tracking ID
-  trackingId: {
-    type: String,
-    unique: true
+const orderSchema = new mongoose.Schema(
+  {
+    trackingId: { type: String, required: true, unique: true },
+    customer: {
+      name: { type: String, required: true },
+      email: { type: String, required: true },
+      phone: String
+    },
+    address: {
+      line1: { type: String, required: true },
+      city: String,
+      notes: String,
+      lat: Number,
+      lng: Number
+    },
+    items: [orderItemSchema],
+    subtotal: { type: Number, required: true, min: 0 },
+    tax: { type: Number, default: 0 },
+    deliveryFee: { type: Number, default: 0 },
+    total: { type: Number, required: true, min: 0 },
+    paymentMethod: {
+      type: String,
+      enum: ["cod", "stripe"],
+      default: "cod"
+    },
+    paymentStatus: {
+      type: String,
+      enum: ["pending", "paid", "failed", "refunded"],
+      default: "pending"
+    },
+    stripeSessionId: String,
+    status: {
+      type: String,
+      enum: ["received", "preparing", "quality-check", "out-for-delivery", "delivered", "cancelled"],
+      default: "received"
+    },
+    statusHistory: [statusHistorySchema],
+    adminNote: String
   },
-
-  // Order Status
-  status: {
-    type: String,
-    enum: ["Pending", "Processing", "Shipped", "Delivered"],
-    default: "Pending"
-  },
-
-  // 🔥 NEW: LIVE LOCATION FOR MAP
-  location: {
-    lat: Number,
-    lng: Number
-  }
-
-}, { timestamps: true });
+  { timestamps: true }
+);
 
 module.exports = mongoose.model("Order", orderSchema);

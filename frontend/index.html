@@ -1,189 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Store</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<link rel="stylesheet" href="css/style.css">
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Hut | Hot Pizza Delivery</title>
+  <meta name="description" content="Order Pizza Hut favorites with hot deals, fast delivery, and a polished responsive storefront.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+  <header class="site-header" id="top">
+    <div class="promo-strip">Large pizzas from $9.99 today only. Hot, fresh, and ready for checkout.</div>
 
-<!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-<div class="container">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Pizza Hut home">
+        <span class="brand-roof" aria-hidden="true"></span>
+        <span class="brand-copy">
+          <strong>Pizza Hut</strong>
+          <small>Hot delivery</small>
+        </span>
+      </a>
 
-<a class="navbar-brand fw-bold" href="/">
-  <i class="fas fa-store"></i> My Store
-</a>
+      <div class="nav-links" id="site-navigation" data-nav>
+        <div class="mobile-menu-head">
+          <span>Pizza Hut</span>
+          <small>Delivery and carryout available now</small>
+        </div>
+        <a href="#menu"><span>Menu</span><small>Pizzas, sides, drinks</small></a>
+        <a href="#deals"><span>Deals</span><small>Combos and savings</small></a>
+        <a href="#delivery"><span>Delivery</span><small>Track your order</small></a>
+        <a href="#reviews"><span>Reviews</span><small>Customer favorites</small></a>
+        <a class="mobile-order" href="#menu">Start Order</a>
+      </div>
 
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-<i class="fas fa-bars navbar-toggler-icon-custom"></i>
-</button>
+      <div class="nav-actions">
+        <a class="location-pill" href="#delivery" aria-label="Choose delivery location">
+          <span aria-hidden="true"></span>
+          Deliver to home
+        </a>
+        <button class="cart-button" type="button" aria-label="Cart" data-open-cart>
+          <span class="cart-shape" aria-hidden="true"></span>
+          <span class="cart-count" data-cart>0</span>
+        </button>
+        <a class="nav-cta" href="#menu">Order Now</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-navigation" aria-expanded="false" data-nav-toggle>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
 
-<div class="collapse navbar-collapse" id="navbarNav">
+    <div class="nav-backdrop" data-nav-backdrop></div>
+  </header>
 
-<!-- Search Bar -->
-<form class="d-flex mx-auto w-50">
-<input
-id="searchInput"
-class="form-control me-2"
-type="search"
-placeholder="Search products...">
-</form>
+  <main>
+    <section class="hero">
+      <div class="hero-media" role="img" aria-label="Fresh Pizza Hut style pizza on a table"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Fresh from the oven</p>
+          <h1>Pizza Hut</h1>
+          <p class="hero-text">Melty cheese, loaded toppings, crisp pan crusts, and delivery that keeps dinner moving.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">Order Pizza</a>
+            <a class="button button-secondary" href="#deals">View Deals</a>
+          </div>
+        </div>
 
-<ul class="navbar-nav ms-auto align-items-center">
-  <li class="nav-item">
-    <a class="nav-link" href="cart.html">
-      <i class="fas fa-shopping-cart"></i> Cart <span id="cartCount" class="badge bg-warning text-dark">0</span>
-    </a>
-  </li>
-  <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle" href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown">
-      <i class="fas fa-user"></i> Account
-    </a>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="user-login.html">Login</a></li>
-      <li><a class="dropdown-item" href="user-signup.html">Sign Up</a></li>
-      <li><hr class="dropdown-divider"></li>
-      <li><a class="dropdown-item" href="user-dashboard.html">Dashboard</a></li>
-    </ul>
-  </li>
-</ul>
+        <form class="order-panel reveal" aria-label="Quick order form">
+          <div class="panel-status">
+            <span></span>
+            Ready in 25-30 min
+          </div>
+          <label>
+            Order type
+            <select>
+              <option>Delivery</option>
+              <option>Carryout</option>
+            </select>
+          </label>
+          <label>
+            Store
+            <select>
+              <option>Main Boulevard Pizza Hut</option>
+              <option>Downtown Express</option>
+              <option>Family Mall Branch</option>
+            </select>
+          </label>
+          <button class="button button-primary full" type="button" data-add="Quick order">Find Deals</button>
+        </form>
+      </div>
+    </section>
 
-</div>
-</div>
-</nav>
+    <section class="section menu-section" id="menu">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Signature menu</p>
+        <h2>Order what everyone reaches for first.</h2>
+        <p>Pan pizzas, stuffed crusts, bold sauces, crispy sides, and cold drinks for every table size.</p>
+      </div>
 
-<!-- Categories -->
-<div class="bg-light py-2">
-<div class="container">
-<div class="d-flex flex-wrap justify-content-center" id="categoriesContainer">
-<!-- Categories will be loaded here -->
-</div>
-</div>
-</div>
+      <div class="menu-tabs reveal" aria-label="Menu filters">
+        <button class="tab active" type="button" data-filter="all">All</button>
+        <button class="tab" type="button" data-filter="pizza">Pizzas</button>
+        <button class="tab" type="button" data-filter="side">Sides</button>
+        <button class="tab" type="button" data-filter="drink">Drinks</button>
+      </div>
 
+      <div class="menu-grid">
+        <article class="menu-card reveal pizza" data-menu-item>
+          <img src="https://images.unsplash.com/photo-1601924582975-7b5f2d515892?auto=format&fit=crop&w=900&q=80" alt="Pepperoni pizza">
+          <div class="menu-card-body">
+            <span class="item-label">Best seller</span>
+            <h3>Pepperoni Lovers</h3>
+            <p>Double pepperoni, mozzarella, tomato sauce, and a crisp golden edge.</p>
+            <div class="item-row">
+              <strong>$12.99</strong>
+              <button type="button" data-add="Pepperoni Lovers">Add</button>
+            </div>
+          </div>
+        </article>
 
-<!-- Hero Section -->
-<section class="hero" data-aos="fade-in">
-<div class="container">
-<h1 class="display-4 fw-bold">Welcome to My Store</h1>
-<p class="lead">Shop the best products at amazing prices</p>
-<a href="#products" class="btn btn-warning btn-lg mt-3">Shop Now</a>
-</div>
-</section>
+        <article class="menu-card reveal pizza" data-menu-item>
+          <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=900&q=80" alt="Cheese pizza">
+          <div class="menu-card-body">
+            <span class="item-label">Stuffed crust</span>
+            <h3>Triple Cheese Melt</h3>
+            <p>Mozzarella, cheddar, parmesan, garlic butter, and a rich cheese pull.</p>
+            <div class="item-row">
+              <strong>$11.49</strong>
+              <button type="button" data-add="Triple Cheese Melt">Add</button>
+            </div>
+          </div>
+        </article>
 
+        <article class="menu-card reveal pizza" data-menu-item>
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80" alt="Vegetable pizza">
+          <div class="menu-card-body">
+            <span class="item-label">Fresh veg</span>
+            <h3>Veggie Supreme</h3>
+            <p>Bell peppers, onions, olives, mushrooms, sweet corn, and marinara.</p>
+            <div class="item-row">
+              <strong>$10.99</strong>
+              <button type="button" data-add="Veggie Supreme">Add</button>
+            </div>
+          </div>
+        </article>
 
-<!-- Features -->
-<div class="container text-center my-5 features" data-aos="fade-up">
+        <article class="menu-card reveal pizza" data-menu-item>
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80" alt="Chicken pizza">
+          <div class="menu-card-body">
+            <span class="item-label">Smoky</span>
+            <h3>BBQ Chicken Feast</h3>
+            <p>Grilled chicken, smoky BBQ sauce, red onion, and toasted cheese.</p>
+            <div class="item-row">
+              <strong>$13.99</strong>
+              <button type="button" data-add="BBQ Chicken Feast">Add</button>
+            </div>
+          </div>
+        </article>
 
-<div class="row">
+        <article class="menu-card reveal side" data-menu-item>
+          <img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=900&q=80" alt="Garlic bread">
+          <div class="menu-card-body">
+            <span class="item-label">Side</span>
+            <h3>Garlic Breadsticks</h3>
+            <p>Warm breadsticks brushed with garlic butter and herbs.</p>
+            <div class="item-row">
+              <strong>$5.99</strong>
+              <button type="button" data-add="Garlic Breadsticks">Add</button>
+            </div>
+          </div>
+        </article>
 
-<div class="col-md-4 mb-3" data-aos="zoom-in" data-aos-delay="100">
-<div class="feature-card">
-<h5>🚚 Fast Delivery</h5>
-<p>Quick delivery to your home</p>
-</div>
-</div>
+        <article class="menu-card reveal drink" data-menu-item>
+          <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=80" alt="Cold cola drink">
+          <div class="menu-card-body">
+            <span class="item-label">Drink</span>
+            <h3>Chilled Cola</h3>
+            <p>A cold 2L bottle made for sharing with hot pizza.</p>
+            <div class="item-row">
+              <strong>$2.99</strong>
+              <button type="button" data-add="Chilled Cola">Add</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
-<div class="col-md-4 mb-3" data-aos="zoom-in" data-aos-delay="200">
-<div class="feature-card">
-<h5>💳 Secure Payments</h5>
-<p>Cash, EasyPaisa & Card accepted</p>
-</div>
-</div>
-
-<div class="col-md-4 mb-3" data-aos="zoom-in" data-aos-delay="300">
-<div class="feature-card">
-<h5>⭐ Quality Products</h5>
-<p>Best quality guaranteed</p>
-</div>
-</div>
-
-</div>
-
-</div>
-
-
-<!-- Flash Banner -->
-<div class="container">
-<div class="flash-banner" data-aos="fade-up">
-<h3>🎉 Limited Time Offer</h3>
-<p>Get exclusive deals on selected products</p>
-<div class="discount">UP TO 40% OFF</div>
-<p style="margin-top:15px; font-size:0.95em;">Use code: SAVE40 at checkout</p>
-</div>
-</div>
-
-<!-- Products -->
-<div class="container my-5" id="products" data-aos="fade-up">
-
-<h2 class="text-center mb-4">Featured Products</h2>
-
-<div class="row g-4" id="productsContainer">
-
-<!-- Products will load here -->
-
-</div>
-
-</div>
-
-
-<!-- Footer -->
-<footer class="footer bg-dark text-light py-4">
-  <div class="container">
-    <div class="row">
-      <div class="col-md-4 mb-3">
-        <h5>USEFUL LINKS</h5>
-        <ul class="list-unstyled">
-          <li><a href="/" class="text-light text-decoration-none">Home</a></li>
-          <li><a href="/products" class="text-light text-decoration-none">Products</a></li>
-          <li><a href="/about" class="text-light text-decoration-none">About</a></li>
+    <section class="deal-section" id="deals">
+      <div class="deal-copy reveal">
+        <p class="eyebrow">Hot deal</p>
+        <h2>Family Feast Box</h2>
+        <p>Two medium pizzas, garlic breadsticks, wings, and a 2L drink. Built for Friday nights, game days, and surprise guests.</p>
+      </div>
+      <div class="deal-card-large reveal">
+        <div class="deal-price">
+          <span>Save 30%</span>
+          <strong>$29.99</strong>
+        </div>
+        <ul>
+          <li>2 medium pizzas</li>
+          <li>8 piece wings</li>
+          <li>Garlic breadsticks</li>
+          <li>2L drink</li>
         </ul>
+        <button class="button button-primary full" type="button" data-add="Family Feast Box">Add Feast Box</button>
       </div>
-      <div class="col-md-4 mb-3">
-        <h5>CONTACT</h5>
-        <p class="mb-1">Email: <a href="mailto:your@email.com" class="text-light text-decoration-none">your@email.com</a></p>
-        <p>WhatsApp: <a href="tel:+92999999999" class="text-light text-decoration-none">+92-XXX-XXXXXXX</a></p>
+    </section>
+
+    <section class="section delivery-section" id="delivery">
+      <div class="delivery-layout">
+        <div class="delivery-copy reveal">
+          <p class="eyebrow">Delivery tracking</p>
+          <h2>Your pizza, followed from oven to door.</h2>
+          <p>Clear order states, estimated arrival, and pickup details make the wait feel shorter.</p>
+        </div>
+        <div class="tracker reveal" aria-label="Delivery progress">
+          <div class="track-step complete"><span></span>Order placed</div>
+          <div class="track-step complete"><span></span>In the oven</div>
+          <div class="track-step active"><span></span>Quality check</div>
+          <div class="track-step"><span></span>Out for delivery</div>
+        </div>
       </div>
-      <div class="col-md-4 mb-3">
-        <h5>ABOUT</h5>
-        <p>A platform for shopping online with quality products and fast delivery.</p>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Customer love</p>
+        <h2>Pizza nights that actually arrive hot.</h2>
       </div>
+      <div class="review-grid">
+        <blockquote class="review-card reveal">
+          <p>"The stuffed crust was hot, cheesy, and delivered exactly when the tracker said."</p>
+          <cite>Amina K.</cite>
+        </blockquote>
+        <blockquote class="review-card reveal">
+          <p>"Ordering is quick, the deals are clear, and the pizza still has that fresh pan crunch."</p>
+          <cite>Hamza R.</cite>
+        </blockquote>
+        <blockquote class="review-card reveal">
+          <p>"Perfect for family dinner. Everyone got their favorite without a messy checkout."</p>
+          <cite>Sara M.</cite>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-backdrop" data-cart-backdrop></div>
+  <aside class="cart-panel" data-cart-panel aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <p class="eyebrow">Checkout</p>
+        <h2>Your Order</h2>
+      </div>
+      <button type="button" class="cart-close" data-close-cart aria-label="Close cart">Close</button>
     </div>
-    <div class="text-center mt-3">
-      <p class="mb-0">© 2026 My Store — Built with ❤️ using Node.js</p>
+    <div class="cart-items" data-cart-items></div>
+    <div class="cart-total">
+      <span>Estimated total</span>
+      <strong data-cart-total>$0.00</strong>
     </div>
-  </div>
-</footer>
+    <form class="checkout-form" data-checkout-form>
+      <label>Name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Phone<input name="phone"></label>
+      <label>Address<input name="address" required></label>
+      <div class="checkout-actions">
+        <button class="button button-secondary dark" type="submit" data-method="cod">Cash on Delivery</button>
+        <button class="button button-primary" type="submit" data-method="stripe">Pay with Stripe</button>
+      </div>
+    </form>
+  </aside>
 
+  <aside class="toast" data-toast aria-live="polite" aria-hidden="true">
+    <span data-toast-text>Added to cart</span>
+  </aside>
 
-<script src="js/auth-nav.js"></script>
-<script src="js/index.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init();
-  
-  // Toggle burger to cross
-  const collapse = document.getElementById('navbarNav');
-  const togglerIcon = document.querySelector('.navbar-toggler-icon-custom');
-  if (collapse && togglerIcon) {
-    collapse.addEventListener('show.bs.collapse', () => {
-      togglerIcon.classList.remove('fa-bars');
-      togglerIcon.classList.add('fa-times');
-    });
-    collapse.addEventListener('hide.bs.collapse', () => {
-      togglerIcon.classList.add('fa-bars');
-      togglerIcon.classList.remove('fa-times');
-    });
-  }
-</script>
+  <footer class="footer">
+    <div>
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-roof" aria-hidden="true"></span>
+        <span class="brand-copy">
+          <strong>Pizza Hut</strong>
+          <small>Hot delivery</small>
+        </span>
+      </a>
+      <p>Fresh dough, bold toppings, and fast checkout for every pizza night.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#menu">Menu</a>
+      <a href="#deals">Deals</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
 
+  <script src="js/index.js"></script>
 </body>
 </html>
