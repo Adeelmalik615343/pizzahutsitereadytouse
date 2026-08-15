@@ -6,12 +6,15 @@ const { signAdminToken } = require("../middleware/auth");
 async function loginAdmin(req, res) {
   const { email, password } = req.body;
 
-  if (!process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) {
-    return res.status(500).json({ success: false, message: "Admin credentials are not configured" });
-  }
+  // Hard-coded admin credentials
+  const ADMIN_EMAIL = "admin@pizzahut.com";
+  const ADMIN_PASSWORD = "Admin12345";
 
-  if (email !== process.env.ADMIN_EMAIL || password !== process.env.ADMIN_PASSWORD) {
-    return res.status(401).json({ success: false, message: "Invalid admin credentials" });
+  if (email !== ADMIN_EMAIL || password !== ADMIN_PASSWORD) {
+    return res.status(401).json({
+      success: false,
+      message: "Invalid admin credentials"
+    });
   }
 
   res.json({
@@ -23,30 +26,65 @@ async function loginAdmin(req, res) {
 
 async function getDashboard(req, res) {
   try {
-    const [productCount, orderCount, unreadNotifications, recentOrders, revenue] = await Promise.all([
+    const [
+      productCount,
+      orderCount,
+      unreadNotifications,
+      recentOrders,
+      revenue
+    ] = await Promise.all([
       Product.countDocuments(),
+
       Order.countDocuments(),
-      Notification.countDocuments({ isRead: false }),
-      Order.find().sort({ createdAt: -1 }).limit(6),
+
+      Notification.countDocuments({
+        isRead: false
+      }),
+
+      Order.find()
+        .sort({ createdAt: -1 })
+        .limit(6),
+
       Order.aggregate([
-        { $match: { status: { $ne: "cancelled" } } },
-        { $group: { _id: null, total: { $sum: "$total" } } }
+        {
+          $match: {
+            status: {
+              $ne: "cancelled"
+            }
+          }
+        },
+        {
+          $group: {
+            _id: null,
+            total: {
+              $sum: "$total"
+            }
+          }
+        }
       ])
     ]);
 
     res.json({
       success: true,
+
       stats: {
         productCount,
         orderCount,
         unreadNotifications,
         revenue: revenue[0]?.total || 0
       },
+
       recentOrders
     });
   } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
+    res.status(500).json({
+      success: false,
+      message: error.message
+    });
   }
 }
 
-module.exports = { loginAdmin, getDashboard };
+module.exports = {
+  loginAdmin,
+  getDashboard
+};
